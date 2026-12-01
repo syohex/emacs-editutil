@@ -640,8 +640,19 @@
 
 (defun editutil-project-root ()
   (interactive)
-  (when-let* ((proj (project-current)))
-    (find-file (project-root proj))))
+  (when-let* ((proj (project-current))
+              (proj-root (project-root proj)))
+    (find-file proj-root)))
+
+(defun editutil-project-find-ai-reviews ()
+  (interactive)
+  (when-let* ((proj (project-current))
+              (proj-root (project-root proj))
+              (review-dir (cl-loop for agent in '(".claude" ".codex")
+                                   for review-dir = (file-name-concat proj-root agent "reviews")
+                                   when (file-exists-p review-dir)
+                                   return review-dir)))
+    (find-file review-dir)))
 
 ;;
 ;; Buffer utilities
@@ -1101,6 +1112,7 @@
   ;; project
   (keymap-set project-prefix-map "p" #'editutil-project-switch)
   (keymap-set project-prefix-map "q" #'editutil-project-root)
+  (keymap-set project-prefix-map "R" #'editutil-project-find-ai-reviews)
 
   (editutil-global-minor-mode +1)
 
