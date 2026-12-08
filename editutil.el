@@ -828,6 +828,13 @@
          (call-interactively #'project-vc-dir))
     (vc-dir (editutil--find-vc-dir))))
 
+(defun editutil-vc-diff-other-frame ()
+  (interactive)
+  (let ((frame (make-frame)))
+    (select-frame-set-input-focus frame)
+    (call-interactively #'vc-root-diff)
+    (delete-other-windows)))
+
 (defun editutil--log-edit-done-hook ()
   (when-let* ((buf (get-buffer "*vc-diff*")))
     (kill-buffer buf)))
@@ -1113,6 +1120,7 @@
   (keymap-set project-prefix-map "p" #'editutil-project-switch)
   (keymap-set project-prefix-map "q" #'editutil-project-root)
   (keymap-set project-prefix-map "R" #'editutil-project-find-ai-reviews)
+  (keymap-set project-prefix-map "=" #'editutil-vc-diff-other-frame)
 
   (editutil-global-minor-mode +1)
 
