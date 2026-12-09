@@ -1112,6 +1112,10 @@
   ;; override `completion-styles' from 'flex'
   (advice-add 'icomplete--fido-mode-setup :after #'editutil--fido-mode-setup)
 
+  ;; frame
+  (keymap-global-set "C-x f" ctl-x-5-map)
+  (keymap-set ctl-x-5-map "=" #'editutil-vc-diff-other-frame)
+
   ;; vc
   (add-hook 'log-edit-done-hook #'editutil--log-edit-done-hook)
   (keymap-global-set "C-x v d" #'editutil-vc-dir)
@@ -1120,7 +1124,6 @@
   (keymap-set project-prefix-map "p" #'editutil-project-switch)
   (keymap-set project-prefix-map "q" #'editutil-project-root)
   (keymap-set project-prefix-map "R" #'editutil-project-find-ai-reviews)
-  (keymap-set project-prefix-map "=" #'editutil-vc-diff-other-frame)
 
   (editutil-global-minor-mode +1)
 
