@@ -998,7 +998,6 @@
   (keymap-global-set "M-u" #'editutil-upcase)
   (keymap-global-set "M-\\" #'editutil-delete-following-spaces)
   (keymap-global-set "M-/" #'editutil-comment-dwim)
-  (keymap-global-set "M-z" #'suspend-emacs)
 
   (keymap-global-set "C-M-o" #'editutil-other-window)
   (keymap-global-set "C-M-u" #'editutil-backward-up)
@@ -1010,11 +1009,15 @@
   (keymap-global-set "C-x k" #'editutil-kill-this-buffer)
   (keymap-global-set "C-x \"" #'editutil-wrap-double-quote)
   (keymap-global-set "C-x l" #'editutil-copy-line)
+  (keymap-global-set "C-x z" #'suspend-emacs)
 
   (keymap-global-set "C-x r N" #'editutil-number-rectangle)
 
   (keymap-global-set "M-g ." #'editutil-grep)
   (keymap-global-set "M-g ," #'editutil-last-grep-buffer)
+
+  ;; window
+  (keymap-global-set "M-z" window-prefix-map)
 
   ;; buffer switch
   (keymap-global-set "C-t" #'bs-cycle-next)
