@@ -275,9 +275,10 @@
 
 (defun editutil--split-window ()
   (when (one-window-p)
-    (if (> (window-width) 120)
-        (split-window-right)
-      (split-window-below))))
+    (let ((base-width (if (display-graphic-p) 120 240)))
+      (if (>= (window-width) base-width)
+          (split-window-right)
+        (split-window-below)))))
 
 (defun editutil-other-window (arg)
   (interactive "p")
