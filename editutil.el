@@ -1085,9 +1085,10 @@
   (keymap-set search-map "[" #'tab-previous)
 
   ;; tab
-  (keymap-set tab-prefix-map "n" #'tab-new)
-  (keymap-set tab-prefix-map "k" #'tab-close)
-  (keymap-set tab-prefix-map "b" #'tab-switch)
+  (keymap-set tab-prefix-map "n" #'tab-bar-new-tab)
+  (keymap-set tab-prefix-map "k" #'tab-bar-close-tab)
+  (keymap-set tab-prefix-map "b" #'tab-bar-switch-to-tab)
+  (keymap-set tab-prefix-map "," #'tab-bar-rename-tab)
 
   ;; ctrl-q
   (keymap-set global-map "C-q" editutil-ctrl-q-map)
