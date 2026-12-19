@@ -28,6 +28,7 @@
 
 (eval-when-compile
   (defvar paredit-mode-map)
+  (defvar yaml-ts-mode-map)
   (defvar utop-command)
   (defvar eshell-last-command-status)
   (defvar sh-shell))
@@ -812,6 +813,28 @@
   (setq-local mode-line-process ""
               mode-name (format "%s[%s]" major-mode sh-shell)))
 
+(defun editutil-yaml-backward ()
+  (interactive)
+  (back-to-indentation)
+  (let ((column (current-column))
+        ok)
+    (while (and (not ok) (not (bobp)))
+      (forward-line -1)
+      (back-to-indentation)
+      (when (< (current-column) column)
+        (setq ok t)))))
+
+(defun editutil-yaml-forward ()
+  (interactive)
+  (back-to-indentation)
+  (let ((column (current-column))
+        ok)
+    (while (and (not ok) (not (eobp)))
+      (forward-line 1)
+      (back-to-indentation)
+      (when (< (current-column) column)
+        (setq ok t)))))
+
 ;;
 ;; vc
 ;;
@@ -1111,6 +1134,10 @@
   (add-hook 'rust-ts-mode-hook #'editutil-rust-mode-hook)
   (add-hook 'utop-minor-mode-hook #'editutil-utop-minor-hook)
   (add-hook 'sh-set-shell-hook #'editutil--sh-set-shell-hook)
+
+  (with-eval-after-load 'yaml-ts-mode
+    (keymap-set yaml-ts-mode-map "C-M-a" #'editutil-yaml-backward)
+    (keymap-set yaml-ts-mode-map "C-M-e" #'editutil-yaml-forward))
 
   (run-at-time t 600 #'editutil-recentf-save-list)
 
