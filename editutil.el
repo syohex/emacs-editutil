@@ -640,7 +640,7 @@
   (when-let* ((proj-dir (funcall 'project-prompt-project-dir)))
     (find-file proj-dir)
     (when (bound-and-true-p tab-bar-mode)
-      (tab-bar-rename-tab (file-name-nondirectory proj-dir)))))
+      (tab-bar-rename-tab (file-name-base (directory-file-name proj-dir))))))
 
 (defun editutil-project-root ()
   (interactive)
