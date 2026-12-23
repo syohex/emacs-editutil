@@ -639,6 +639,9 @@
   (interactive)
   (when-let* ((proj-dir (funcall 'project-prompt-project-dir)))
     (find-file proj-dir)
+    ;; when select 'choosing directory' then the directory is '/a/b/c/./'
+    (when (string-suffix-p "/./" proj-dir)
+      (setq proj-dir (string-trim-right proj-dir "\\./$")))
     (when (bound-and-true-p tab-bar-mode)
       (tab-bar-rename-tab (file-name-base (directory-file-name proj-dir))))))
 
